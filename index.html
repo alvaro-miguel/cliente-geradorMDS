@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Acesso Restrito MDS</title>
+  
+  <!-- Aproveitando o seu CSS e ícone originais -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="icon.png" type="image/x-icon">
+</head>
+<body>
+  
+  <!-- Cabeçalho mantendo a mesma identidade visual -->
+  <header>
+    <h1>Gerador de Solicitação de Compras - MDS</h1>
+    <p>Acesso restrito. Insira suas credenciais para continuar.</p>
+  </header>
+
+  <main class="container" style="display: flex; justify-content: center; align-items: center; min-height: 60vh;">
+    
+    <section class="card form-card" style="width: 100%; max-width: 400px;">
+      
+      <h2 style="text-align: center; color: #123b68; margin-bottom: 20px;">Fazer Login</h2>
+
+      <form id="formLogin">
+        <div style="margin-bottom: 15px;">
+          <label for="login">Usuário</label>
+          <input type="text" id="login" placeholder="Digite seu usuário" required style="width: 100%; box-sizing: border-box;" />
+        </div>
+
+        <div style="margin-bottom: 20px;">
+          <label for="senha">Senha</label>
+          <input type="password" id="senha" placeholder="Digite sua senha" required style="width: 100%; box-sizing: border-box;" />
+        </div>
+
+        <p id="mensagemErro" style="color: red; font-size: 14px; text-align: center; display: none;">Usuário ou senha incorretos.</p>
+
+        <div class="actions" style="justify-content: center; margin-top: 25px;">
+          <button type="submit" class="btn-primary" style="width: 100%;">Entrar no Sistema</button>
+        </div>
+      </form>
+
+    </section>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>
