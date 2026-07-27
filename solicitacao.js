@@ -13,6 +13,7 @@ export function gerarSolicitacao() {
   const idSelecionado = $('cursoSelect').value;
   const cursoObj = bancoDeCursos.find(c => c._id === idSelecionado);
   const nomeCurso = cursoObj ? cursoObj.nome : '';
+  const localCurso = cursoObj ? cursoObj.local : '';
 
   const projeto = $('projeto').value;
   const dataDoc = formatarDataBR($('dataSolicitacao').value);
@@ -32,7 +33,7 @@ export function gerarSolicitacao() {
     const qtdDiasAtivos = diasUteis(p.inicio, p.fim);
     const totalLanches = p.qtdDia ? (qtdDiasAtivos * p.qtdDia) : '___';
     const qtdTexto = p.qtdDia || '___';
-    const desc = `Fornecimento e entrega de ${qtdTexto} lanches (salgado + suco) POR DIA de tipos e sabores variados durante a realização do curso de ${nomeCurso}`;
+    const desc = `Fornecimento e entrega de ${qtdTexto} lanches (salgado + suco) POR DIA de tipos e sabores variados durante a realização do curso de ${nomeCurso} realizado em: ${localCurso}`;
 
     return `
       <tr>
@@ -98,7 +99,7 @@ export function gerarSolicitacao() {
       <div>
         <div class="bold">Local e prazo de entrega:</div>
         <p>${localEntrega.replaceAll('\n', '<br>')}</p>
-        <p>Entregar em ${localEntrega || '___'} durante os períodos de ${prazoTexto || '___'}</p>
+        <p>Entregar em ${localCurso} <br> durante os períodos de ${prazoTexto || '___'}</p>
       </div>
       <div>
         <div class="bold">Responsável pelo recebimento:</div>
