@@ -45,9 +45,13 @@ async function carregarSelectCursos() {
     if(bancoDeCursos.length === 0){
       select.innerHTML = `<option value="">Nenhum curso cadastrado ainda...</option>`;
     } else {
-      select.innerHTML = bancoDeCursos.map( c => 
+      const opcaoPadrao = `<option value="" selected disabled>Selecione um curso...</option>`;
+
+      const opcoesCursos = bancoDeCursos.map(c => 
         `<option value="${c._id}">${c.nome} - ${c.cargaHoraria}h</option>`
       ).join('');
+
+      select.innerHTML = opcaoPadrao + opcoesCursos;
     }
 
     aoSelecionarCurso();

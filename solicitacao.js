@@ -1,8 +1,8 @@
 import { calcularDataFim, dataLocal, 
           diasUteis, formatarDataBR, 
           formatarDataCurta, hojeISO, 
-          strLocal,
-          calcularPreviaFim } from "./calculoDatas.js";
+          strLocal, calcularPreviaFim,
+          dividirSemanas } from "./calculoDatas.js";
 import { obterPeriodosOrdenados, fecharModal, abrirModal } from "./auxiliares.js";
 import { bancoDeCursos } from "./script.js";
 
@@ -28,25 +28,29 @@ export function gerarSolicitacao() {
   
   const periodos = obterPeriodosOrdenados();
   const prazoTexto = periodos.map(p => `${formatarDataCurta(p.inicio)} a ${formatarDataCurta(p.fim)}`).join(', ');
+  let htmlLinhas = "";
 
-  const linhas = periodos.map(p => {
-    const qtdDiasAtivos = diasUteis(p.inicio, p.fim);
-    const totalLanches = p.qtdDia ? (qtdDiasAtivos * p.qtdDia) : '___';
-    const qtdTexto = p.qtdDia || '___';
-    const desc = `Fornecimento e entrega de ${qtdTexto} lanches (salgado + suco) POR DIA de tipos e sabores variados durante a realização do curso de ${nomeCurso} realizado em: ${localCurso}`;
+  periodos.forEach(p => {
+    const semanas = dividirSemanas(p.inicio, p.fim);
 
-    return `
-      <tr>
-        <td class="bold">Lanches</td>
-        <td class="center">${totalLanches}</td>
-        <td class="center">Lanche</td>
-        <td><span class="bold">PERÍODO: ${formatarDataCurta(p.inicio)} a ${formatarDataCurta(p.fim)}</span> - ${desc}</td>
-      </tr>
-    `;
-  }).join('');
+    semanas.forEach(semana => {
+      const totalLanches = p.qtdDia ? (semana.diasUteis * p.qtdDia) : '___';
+      const qtdTexto = p.qtdDia || '___';
+      const desc = `Fornecimento  e entrega de ${qtdTexto} lanches (salgados + suco) POR DIA de tipos e sabores variados durante a realização do curso de ${nomeCurso} realizado em: ${localCurso}`;
 
-  let htmlLinhas = linhas;
-  if (periodos.length === 0) {
+      htmlLinhas += `
+        <tr>
+          <td class="bold">Lanches</td>
+          <td class="center">${totalLanches}</td>
+          <td class="center">Lanche</td>
+          <td><span class="bold">PERÍODO: ${formatarDataCurta(semana.inicio)} a ${formatarDataCurta(semana.fim)}</span> - ${desc}</td>
+        </tr>
+      `;
+    });
+  });
+
+
+  if(htmlLinhas === ""){
     htmlLinhas = `
       <tr>
         <td class="bold">Lanches</td>
@@ -57,6 +61,7 @@ export function gerarSolicitacao() {
     `;
   }
 
+
   $('saida').innerHTML = `
     <img src="banner.png" height="108" />
     <div class="titulo-box">
@@ -66,7 +71,7 @@ export function gerarSolicitacao() {
     <table class="top-table">
       <tr>
         <th style="width: 75%;">CURSO / CONVÊNIO OU SETOR SOLICITANTE</th>
-        <th class="center">LOCAL / DATA</th>
+        <th class="center">DATA</th>
       </tr>
       <tr>
         <td>${projeto}</td>
@@ -99,7 +104,7 @@ export function gerarSolicitacao() {
       <div>
         <div class="bold">Local e prazo de entrega:</div>
         <p>${localEntrega.replaceAll('\n', '<br>')}</p>
-        <p>Entregar em ${localCurso} <br> durante os períodos de ${prazoTexto || '___'}</p>
+        <p>Entregar em ${localCurso || '_______'}, durante o(s) período(s) de ${prazoTexto || '_______'}.</p>
       </div>
       <div>
         <div class="bold">Responsável pelo recebimento:</div>

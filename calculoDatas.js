@@ -27,29 +27,67 @@ export function strLocal(dateObj) {
 
 export function calcularDataFim(dataInicioStr, cargaHoraria) {
   if (!dataInicioStr) return '';
-  
-  const horasPorDia = 4;
-  const diasUteisNecessarios = Math.ceil(cargaHoraria / horasPorDia);
-  let data = dataLocal(dataInicioStr); 
-  let diasContados = 0;
 
-  while (diasContados < diasUteisNecessarios) {
-    let diaSemana = data.getDay();
-    let dataFormatada = strLocal(data);
+  let diasRestantes = Math.ceil(cargaHoraria/4)-1;
 
-    let ehFimDeSemana = (diaSemana === 0 || diaSemana === 6);
-    let ehFeriado = feriados.includes(dataFormatada);
+  let dataAtual = new Date(dataInicioStr + 'T12:00:00');
 
-    if (!ehFimDeSemana && !ehFeriado) {
-      diasContados++;
-    }
+  while(diasRestantes > 0){
+    dataAtual.setDate(dataAtual.getDate() + 1);
+    let diaSemana = dataAtual.getDay();
 
-    if (diasContados < diasUteisNecessarios) {
-      data.setDate(data.getDate() + 1);
+    if(diaSemana !== 0 && diaSemana !== 6){
+      diasRestantes--;
     }
   }
 
-  return strLocal(data);
+  return dataAtual.toISOString().split('T')[0];
+}
+
+
+export function dividirSemanas(inicio, fim){
+  let semanas = [];
+  let diaAtual = new Date(inicio + 'T12:00:00');
+  const dataFim = new Date(fim + 'T12:00:00');
+  let inicioSemana = new Date(diaAtual);
+
+  while(diaAtual <= dataFim){
+    let diaSemana = diaAtual.getDay();
+
+    if(diaSemana == 5 || diaAtual.getTime() === dataFim.getTime()){
+      let qtdDiasUteis = 0;
+      let diaCorrente = new Date(inicioSemana);
+
+      while(diaCorrente <= diaAtual){
+        let dia = diaCorrente.getDay();
+
+        if(dia !== 0 && dia !== 6){
+          qtdDiasUteis++;
+        }
+
+        diaCorrente.setDate(diaCorrente.getDate() + 1);
+      }
+
+      if(qtdDiasUteis > 0){
+        semanas.push({
+          inicio: inicioSemana.toISOString().split('T')[0],
+          fim: diaAtual.toISOString().split('T')[0],
+          diasUteis: qtdDiasUteis
+        });
+      }
+
+      let diaSeguinte = new Date(diaAtual);
+      diaSeguinte.setDate(diaSeguinte.getDate() + 1);
+      while(diaSeguinte.getDay() === 0 || diaSeguinte.getDay() === 6){
+        diaSeguinte.setDate(diaSeguinte.getDate() + 1);
+      }
+
+      inicioSemana = new Date(diaSeguinte);
+    }
+    diaAtual.setDate(diaAtual.getDate() + 1);
+  }
+
+  return semanas
 }
 
 
