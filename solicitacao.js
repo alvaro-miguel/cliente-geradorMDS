@@ -98,7 +98,7 @@ export function gerarSolicitacao() {
       <div>
         <div class="bold">Local e prazo de entrega:</div>
         <p>${localEntrega.replaceAll('\n', '<br>')}</p>
-        <p>Entregar durante os períodos de ${prazoTexto || '___'}</p>
+        <p>Entregar em ${localEntrega || '___'} durante os períodos de ${prazoTexto || '___'}</p>
       </div>
       <div>
         <div class="bold">Responsável pelo recebimento:</div>
