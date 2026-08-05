@@ -25,6 +25,21 @@ window.onload = function() {
 };
 
 
+$('cursoSelect').addEventListener('change', (event) =>{
+  const idSelecionado = event.target.value;
+
+  const cursoSelecionado = bancoDeCursos.find(c => c._id === idSelecionado);
+
+  if(cursoSelecionado){
+    $('localEntrega').value = cursoSelecionado.local;
+
+  } else {
+    $('localEntrega').value = '';
+  }
+
+})
+
+
 async function carregarSelectCursos() { 
   try{
     const resposta = await fetch(`${API_URL}/cursos`, {
