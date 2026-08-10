@@ -37,7 +37,7 @@ $('cursoSelect').addEventListener('change', (event) =>{
     $('localEntrega').value = '';
   }
 
-})
+});
 
 
 async function carregarSelectCursos() { 
@@ -75,6 +75,16 @@ async function carregarSelectCursos() {
     alert("Não foi poossível carregar os cursos");
   }
 }
+
+
+bancoDeCursos.forEach(curso => {
+  const option = document.createElement('option');
+  option.value = curso._id;
+
+  option.textContent = `${curso.nome} - ${curso.local}`;
+
+  $('cursoSelect').appendChild(option);
+})
 
 
 function aoSelecionarCurso() {
