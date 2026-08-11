@@ -63,7 +63,7 @@ async function carregarSelectCursos() {
       const opcaoPadrao = `<option value="" selected disabled>Selecione um curso...</option>`;
 
       const opcoesCursos = bancoDeCursos.map(c => 
-        `<option value="${c._id}">${c.nome} - ${c.cargaHoraria}h</option>`
+        `<option value="${c._id}">${c.nome}, ${c.local} - ${c.cargaHoraria}h</option>`
       ).join('');
 
       select.innerHTML = opcaoPadrao + opcoesCursos;
@@ -75,16 +75,6 @@ async function carregarSelectCursos() {
     alert("Não foi poossível carregar os cursos");
   }
 }
-
-
-bancoDeCursos.forEach(curso => {
-  const option = document.createElement('option');
-  option.value = curso._id;
-
-  option.textContent = `${curso.nome} - ${curso.local}`;
-
-  $('cursoSelect').appendChild(option);
-})
 
 
 function aoSelecionarCurso() {
